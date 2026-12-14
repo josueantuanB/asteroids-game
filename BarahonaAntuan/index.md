@@ -9,3 +9,7 @@
 
 Estudiante de DevOps.
 Me interesa la automatización y el trabajo colaborativo con Git.
+
+## Habilidades
+
+- Git y GitHub
