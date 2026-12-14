@@ -4,3 +4,7 @@
 
 - git switch -c: crear una rama
 - git push -u origin: publicar la rama
+
+## Issues y Pull Requests
+
+Cada tarea es un Issue y sus partes son Sub-Issues.
