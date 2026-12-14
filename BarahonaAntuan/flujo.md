@@ -8,3 +8,4 @@
 ## Issues y Pull Requests
 
 Cada tarea es un Issue y sus partes son Sub-Issues.
+Los cambios llegan a main solo mediante Pull Request.
