@@ -1,0 +1,66 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # 5.1 Información: 7 datos del contexto github
+  informacion:
+    name: "1. Información"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar 7 datos del contexto github
+        run: |
+          echo "Actor:              ${{ github.actor }}"
+          echo "Repositorio:        ${{ github.repository }}"
+          echo "Propietario:        ${{ github.repository_owner }}"
+          echo "Rama:               ${{ github.ref_name }}"
+          echo "Commit (SHA):       ${{ github.sha }}"
+          echo "ID de ejecución:    ${{ github.run_id }}"
+          echo "Workflow:           ${{ github.workflow }}"
+
+  sistema:
+    name: "2. Sistema"
+    needs: informacion
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar 7 datos del entorno
+        run: |
+          echo "Fecha:              $(date +%F)"
+          echo "Hora UTC:           $(date -u +%T)"
+          echo "Sistema operativo:  $(. /etc/os-release && echo "$PRETTY_NAME")"
+          echo "Kernel:             $(uname -r)"
+          echo "Arquitectura:       $(uname -m)"
+          echo "Hostname:           $(hostname)"
+          echo "Directorio actual:  $(pwd)"
+
+  # 5.3 Informe: recorre la carpeta personal con find
+  informe:
+    name: "3. Informe"
+    needs: sistema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+      - name: Recorrer Barahona-Antuan
+        run: |
+          echo "== Carpetas =="
+          find Barahona-Antuan -mindepth 1 -type d | sort
+          echo "== Archivos Markdown =="
+          find Barahona-Antuan -type f -name "*.md" | sort
+          echo "== Total =="
+          echo "$(find Barahona-Antuan -mindepth 1 -type d | wc -l) carpetas y $(find Barahona-Antuan -type f -name '*.md' | wc -l) archivos .md"
+
+  # 5.4 Despliegue simulado: valida la estructura con scripts/index.sh
+  despliegue:
+    name: "4. Despliegue simulado"
+    needs: informe
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+      - name: Ejecutar scripts/index.sh
+        run: bash scripts/index.sh
